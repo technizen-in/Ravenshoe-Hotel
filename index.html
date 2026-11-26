@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ravenshoe Hotel | Country Hospitality in Ravenshoe</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f5efe5;
+    color:#29261f;
+    line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+
+:root{
+    --green:#304538;
+    --dark:#1d2922;
+    --gold:#b88a43;
+    --cream:#f5efe5;
+    --white:#fffdf8;
+    --brown:#6d5136;
+}
+
+/* POPUP */
+.popup{
+    position:fixed;
+    inset:0;
+    background:rgba(18,27,22,.86);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    padding:20px;
+}
+.popup-box{
+    width:100%;
+    max-width:520px;
+    background:#fffdf8;
+    border-radius:18px;
+    padding:40px 30px;
+    text-align:center;
+    box-shadow:0 25px 80px rgba(0,0,0,.4);
+}
+.popup-logo{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background:var(--green);
+    color:#e1bd78;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 18px;
+    font-family:Georgia,serif;
+    font-size:27px;
+    font-weight:bold;
+}
+.popup-box h2{
+    font-family:Georgia,serif;
+    color:var(--green);
+    margin-bottom:12px;
+}
+.popup-box p{
+    color:#666158;
+    font-size:14px;
+    margin-bottom:10px;
+}
+.popup-box strong{color:#26392e}
+.popup-box a{color:#967038;font-weight:bold}
+.popup-btn{
+    display:inline-block;
+    margin-top:17px;
+    padding:12px 25px;
+    border-radius:30px;
+    background:var(--green);
+    color:white!important;
+}
+
+/* HEADER */
+header{
+    position:absolute;
+    left:0;
+    right:0;
+    top:0;
+    z-index:10;
+    padding:22px 6%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    color:white;
+}
+.brand{
+    font-family:Georgia,serif;
+    font-size:25px;
+    font-weight:bold;
+}
+.brand span{
+    display:block;
+    font-family:Arial,sans-serif;
+    font-size:9px;
+    letter-spacing:3px;
+    color:#ddbd7d;
+    margin-top:2px;
+}
+nav{
+    display:flex;
+    gap:27px;
+    font-size:14px;
+}
+nav a:hover{color:#e0c07d}
+
+/* HERO */
+.hero{
+    min-height:700px;
+    display:flex;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+    background:
+        linear-gradient(90deg,rgba(25,38,30,.94),rgba(25,38,30,.78),rgba(25,38,30,.43)),
+        linear-gradient(135deg,#536856,#876f4e);
+}
+.hero:before{
+    content:"";
+    position:absolute;
+    width:500px;
+    height:500px;
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:50%;
+    right:-140px;
+    bottom:-200px;
+}
+.hero:after{
+    content:"";
+    position:absolute;
+    width:320px;
+    height:320px;
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:50%;
+    right:20px;
+    bottom:-110px;
+}
+.hero-content{
+    width:min(1100px,88%);
+    margin:auto;
+    position:relative;
+    z-index:2;
+    color:white;
+}
+.eyebrow{
+    color:#dfbf7b;
+    text-transform:uppercase;
+    letter-spacing:4px;
+    font-size:12px;
+    font-weight:bold;
+    margin-bottom:18px;
+}
+.hero h1{
+    font-family:Georgia,serif;
+    font-size:clamp(52px,7vw,84px);
+    line-height:1;
+    max-width:850px;
+    margin-bottom:24px;
+}
+.hero p{
+    max-width:650px;
+    color:#e7e3da;
+    font-size:18px;
+}
+.hero-buttons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:13px;
+    margin-top:32px;
+}
+.btn{
+    padding:14px 25px;
+    border-radius:4px;
+    display:inline-block;
+    font-weight:bold;
+}
+.btn-gold{
+    background:var(--gold);
+    color:white;
+}
+.btn-outline{
+    border:1px solid rgba(255,255,255,.65);
+    color:white;
+}
+
+/* INFO */
+.info-bar{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    background:var(--gold);
+    color:white;
+}
+.info{
+    padding:21px;
+    text-align:center;
+    border-right:1px solid rgba(255,255,255,.25);
+}
+.info:last-child{border:0}
+.info small{
+    display:block;
+    font-size:10px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    opacity:.78;
+}
+.info strong{font-size:15px}
+
+/* COMMON */
+section{padding:90px 6%}
+.container{max-width:1100px;margin:auto}
+.label{
+    color:#9c7437;
+    text-transform:uppercase;
+    letter-spacing:3px;
+    font-size:11px;
+    font-weight:bold;
+    margin-bottom:12px;
+}
+h2{
+    font-family:Georgia,serif;
+    color:var(--green);
+    font-size:43px;
+    line-height:1.12;
+    margin-bottom:18px;
+}
+
+/* ABOUT */
+.about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:70px;
+    align-items:center;
+}
+.about-text p{
+    color:#696258;
+    margin-bottom:16px;
+}
+.about-panel{
+    min-height:390px;
+    padding:45px;
+    border-radius:14px;
+    background:
+        linear-gradient(145deg,rgba(48,69,56,.95),rgba(88,67,44,.9));
+    color:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    position:relative;
+    overflow:hidden;
+}
+.about-panel:before{
+    content:"";
+    position:absolute;
+    width:320px;
+    height:320px;
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:50%;
+    right:-120px;
+    top:-120px;
+}
+.about-panel h3{
+    position:relative;
+    z-index:1;
+    font-family:Georgia,serif;
+    font-size:31px;
+}
+.about-panel p{
+    position:relative;
+    z-index:1;
+    color:#ddd9d0;
+    margin-top:10px;
+}
+
+/* HIGHLIGHTS */
+.highlights{
+    background:#ebe3d5;
+}
+.center{
+    text-align:center;
+    max-width:720px;
+    margin:0 auto 45px;
+}
+.center p{color:#6e675d}
+.cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+.card{
+    background:var(--white);
+    padding:32px 27px;
+    border-radius:10px;
+    border-bottom:3px solid var(--gold);
+}
+.icon{
+    font-size:28px;
+    margin-bottom:14px;
+}
+.card h3{
+    font-family:Georgia,serif;
+    color:var(--green);
+    margin-bottom:8px;
+    font-size:22px;
+}
+.card p{
+    color:#716b63;
+    font-size:14px;
+}
+
+/* EXPERIENCE */
+.experience{
+    background:var(--green);
+    color:white;
+}
+.experience h2{color:white}
+.experience p{
+    color:#d5dcd6;
+    margin-bottom:15px;
+}
+.experience-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+}
+.experience-box{
+    background:#f5efe5;
+    color:#2d2a25;
+    border-radius:12px;
+    padding:40px;
+}
+.experience-box h3{
+    font-family:Georgia,serif;
+    color:var(--green);
+    font-size:29px;
+    margin-bottom:12px;
+}
+.experience-box p{color:#6d675f}
+
+/* CTA */
+.cta{
+    background:var(--gold);
+    color:white;
+    text-align:center;
+    padding:70px 6%;
+}
+.cta h2{color:white}
+.cta p{
+    max-width:650px;
+    margin:0 auto 25px;
+    color:#fff6e4;
+}
+
+/* TECHNIZEN */
+.tech{
+    background:#fffaf0;
+}
+.tech-box{
+    max-width:1050px;
+    margin:auto;
+    padding:48px;
+    background:white;
+    border:2px solid #d7b471;
+    border-radius:18px;
+    position:relative;
+    overflow:hidden;
+}
+.ribbon{
+    position:absolute;
+    right:-48px;
+    top:22px;
+    padding:8px 55px;
+    background:var(--green);
+    color:white;
+    font-size:10px;
+    letter-spacing:2px;
+    transform:rotate(35deg);
+}
+.tech h2{font-size:40px}
+.tech-intro{
+    max-width:800px;
+    color:#655f56;
+}
+.price{
+    display:inline-block;
+    background:#f4ead7;
+    padding:19px 28px;
+    border-radius:9px;
+    margin:25px 0;
+}
+.price small{
+    display:block;
+    color:#756d62;
+}
+.price strong{
+    display:block;
+    font-size:32px;
+    color:var(--green);
+}
+.tech-list{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin:5px 0 25px;
+}
+.tech-list div{
+    padding:13px;
+    background:#f7f3eb;
+    border-radius:6px;
+    color:#554f47;
+    font-size:13px;
+}
+
+/* CONTACT */
+.contact{
+    background:#f5efe5;
+}
+.contact-grid{
+    display:grid;
+    grid-template-columns:.9fr 1.1fr;
+    gap:28px;
+}
+.contact-card{
+    background:var(--green);
+    color:white;
+    padding:38px;
+    border-radius:12px;
+}
+.contact-card h3{
+    font-family:Georgia,serif;
+    font-size:29px;
+    margin-bottom:25px;
+}
+.contact-row{
+    margin-bottom:18px;
+}
+.contact-row small{
+    display:block;
+    color:#bfc9c1;
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+.contact-row a:hover{color:#e0c17c}
+.map{
+    min-height:400px;
+    border-radius:12px;
+    overflow:hidden;
+}
+.map iframe{
+    width:100%;
+    height:100%;
+    min-height:400px;
+    border:0;
+}
+
+/* FOOTER */
+footer{
+    background:#18231d;
+    color:#b9c0ba;
+    padding:30px 6% 20px;
+}
+.footer-bottom{
+    text-align:center;
+    font-size:13px;
+    padding-top:20px;
+    border-top:1px solid rgba(255,255,255,.12);
+}
+.footer-bottom a{color:#dfbd76}
+
+/* WHATSAPP */
+.whatsapp{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    width:58px;
+    height:58px;
+    border-radius:50%;
+    background:#25D366;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:27px;
+    box-shadow:0 8px 25px rgba(0,0,0,.3);
+    z-index:100;
+}
+
+/* MOBILE */
+@media(max-width:800px){
+    nav{display:none}
+    .hero{min-height:630px}
+    .hero h1{font-size:52px}
+    .info-bar{grid-template-columns:1fr}
+    .info{
+        border-right:0;
+        border-bottom:1px solid rgba(255,255,255,.22);
+    }
+    .about-grid,
+    .experience-grid,
+    .contact-grid{
+        grid-template-columns:1fr;
+        gap:35px;
+    }
+    .cards{grid-template-columns:1fr}
+    .tech-list{grid-template-columns:1fr}
+    section{padding:70px 5%}
+    .tech-box{padding:35px 25px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- TECHNIZEN SAMPLE POPUP -->
+<div class="popup" id="popup">
+    <div class="popup-box">
+
+        <div class="popup-logo">T</div>
+
+        <h2>Sample Website Concept</h2>
+
+        <p>
+            This website is a <strong>sample website concept</strong>
+            created by <strong>Technizen Solutions</strong> for
+            <strong>Ravenshoe Hotel</strong>.
+        </p>
+
+        <p>
+            All rights reserved to <strong>Technizen Solutions</strong>.
+        </p>
+
+        <p>
+            Interested in a website like this?
+            <a href="https://technizen.com.au/promo" target="_blank">
+                technizen.com.au
+            </a>
+        </p>
+
+        <p>
+            WhatsApp:
+            <a href="https://wa.me/61342361236" target="_blank">
+                +61 3 4236 1236
+            </a>
+        </p>
+
+        <a href="#" class="popup-btn" onclick="closePopup();return false;">
+            Continue to Website
+        </a>
+
+    </div>
+</div>
+
+<header>
+
+    <div class="brand">
+        RAVENSHOE HOTEL
+        <span>COUNTRY HOSPITALITY · RAVENSHOE</span>
+    </div>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#highlights">Experience</a>
+        <a href="#stay">Stay</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+</header>
+
+<!-- HERO -->
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">Welcome To Ravenshoe</div>
+
+        <h1>
+            Stay Local.<br>
+            <span>Experience More.</span>
+        </h1>
+
+        <p>
+            Discover the relaxed character of Ravenshoe with a convenient
+            stay at Ravenshoe Hotel, right in the heart of town.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="tel:+61740976136" class="btn btn-gold">
+                Call +61 7 4097 6136
+            </a>
+
+            <a href="#contact" class="btn btn-outline">
+                Find Us
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- INFO BAR -->
+<div class="info-bar">
+
+    <div class="info">
+        <small>Location</small>
+        <strong>34 Grigg St, Ravenshoe</strong>
+    </div>
+
+    <div class="info">
+        <small>Accommodation</small>
+        <strong>Ravenshoe Hotel</strong>
+    </div>
+
+    <div class="info">
+        <small>Enquiries</small>
+        <strong>+61 7 4097 6136</strong>
+    </div>
+
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+
+    <div class="container about-grid">
+
+        <div class="about-text">
+
+            <div class="label">About Ravenshoe Hotel</div>
+
+            <h2>A Place To Stay In The Heart Of Ravenshoe.</h2>
+
+            <p>
+                Ravenshoe Hotel is located on Grigg Street, offering visitors
+                a convenient base in one of the Tablelands' distinctive
+                country towns.
+            </p>
+
+            <p>
+                Whether you're passing through, exploring the surrounding
+                region or spending time in Ravenshoe, staying centrally means
+                you're close to the town's local atmosphere and community.
+            </p>
+
+            <p>
+                For accommodation enquiries, contact the hotel directly.
+            </p>
+
+        </div>
+
+        <div class="about-panel">
+
+            <h3>Discover Ravenshoe</h3>
+
+            <p>
+                Enjoy the character of a country town while using Ravenshoe
+                as your base for exploring the wider Tablelands region.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- HIGHLIGHTS -->
+<section class="highlights" id="highlights">
+
+    <div class="container">
+
+        <div class="center">
+
+            <div class="label">Why Stay With Us</div>
+
+            <h2>Simple. Local. Convenient.</h2>
+
+            <p>
+                A central location and a relaxed country-town setting make
+                Ravenshoe Hotel a practical choice for visitors.
+            </p>
+
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <div class="icon">⌂</div>
+
+                <h3>Central Location</h3>
+
+                <p>
+                    Located on Grigg Street, close to the heart of
+                    Ravenshoe and its local surroundings.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="icon">✦</div>
+
+                <h3>Local Character</h3>
+
+                <p>
+                    Experience the welcoming atmosphere and character
+                    of a traditional Tablelands country town.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="icon">◎</div>
+
+                <h3>Explore The Region</h3>
+
+                <p>
+                    Use Ravenshoe as a convenient starting point for
+                    discovering the wider Tablelands area.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- STAY -->
+<section class="experience" id="stay">
+
+    <div class="container experience-grid">
+
+        <div>
+
+            <div class="label">Your Stay</div>
+
+            <h2>Make Ravenshoe Your Next Stop.</h2>
+
+            <p>
+                From a short overnight visit to a longer regional getaway,
+                Ravenshoe provides an excellent base for discovering the
+                local area.
+            </p>
+
+            <p>
+                Plan your visit, explore the Tablelands and enjoy the
+                convenience of staying close to the centre of town.
+            </p>
+
+        </div>
+
+        <div class="experience-box">
+
+            <h3>Planning A Visit?</h3>
+
+            <p>
+                Contact Ravenshoe Hotel directly for accommodation
+                enquiries and further information about your stay.
+            </p>
+
+            <br>
+
+            <a href="tel:+61740976136" class="btn btn-gold">
+                Call The Hotel
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CTA -->
+<section class="cta">
+
+    <div class="container">
+
+        <div class="label" style="color:#fff1d1">
+            Visit Ravenshoe
+        </div>
+
+        <h2>Stay Close To The Heart Of Town.</h2>
+
+        <p>
+            Contact Ravenshoe Hotel to discuss your accommodation
+            requirements.
+        </p>
+
+        <a href="#contact"
+           class="btn"
+           style="background:white;color:#304538">
+            Contact The Hotel
+        </a>
+
+    </div>
+
+</section>
+
+<!-- TECHNIZEN PROMOTION -->
+<section class="tech">
+
+    <div class="tech-box">
+
+        <div class="ribbon">WEBSITE OFFER</div>
+
+        <div class="label">Website Opportunity</div>
+
+        <h2>LOVE THIS WEBSITE?</h2>
+
+        <p class="tech-intro">
+
+            <strong style="font-size:19px;color:#292929">
+                We Can Build A Similar Or Even Better Website For You.
+            </strong>
+
+            <br><br>
+
+            Give your hotel, motel, restaurant or accommodation business
+            a professional online presence with your own custom domain,
+            such as <strong>yourbusiness.com.au</strong>.
+
+            Help customers discover your business, learn about your
+            services, find your location and make enquiries online.
+
+        </p>
+
+        <div class="price">
+
+            <small>Single Page Website</small>
+
+            <strong>Starting A$299</strong>
+
+            <small>for the first year · Renewal 60% OFF</small>
+
+        </div>
+
+        <div class="tech-list">
+
+            <div>✓ Your Own Domain</div>
+            <div>✓ Mobile Friendly Design</div>
+            <div>✓ Brand Protection</div>
+            <div>✓ 24×7 Online Presence</div>
+            <div>✓ Enquiry Management</div>
+            <div>✓ Better Online Visibility</div>
+            <div>✓ More Customer Enquiries</div>
+            <div>✓ Professional Business Image</div>
+            <div>✓ Custom Business Design</div>
+
+        </div>
+
+        <a
+            href="https://wa.me/61342361236?text=Hi%20Technizen%20Solutions%2C%20I%20am%20interested%20in%20a%20website%20like%20the%20Ravenshoe%20Hotel%20sample."
+            target="_blank"
+            class="btn btn-gold"
+        >
+            Build My Website
+        </a>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+
+    <div class="container">
+
+        <div class="center">
+
+            <div class="label">Contact & Location</div>
+
+            <h2>Find Ravenshoe Hotel</h2>
+
+            <p>
+                Get in touch directly for accommodation enquiries.
+            </p>
+
+        </div>
+
+        <div class="contact-grid">
+
+            <div class="contact-card">
+
+                <h3>Ravenshoe Hotel</h3>
+
+                <div class="contact-row">
+                    <small>Address</small>
+                    34 Grigg St,<br>
+                    Ravenshoe QLD 4872,<br>
+                    Australia
+                </div>
+
+                <div class="contact-row">
+                    <small>Phone</small>
+                    <a href="tel:+61740976136">
+                        +61 7 4097 6136
+                    </a>
+                </div>
+
+                <div class="contact-row">
+                    <small>Email</small>
+                    <a href="mailto:Wendy_stanford@hotmail.com">
+                        Wendy_stanford@hotmail.com
+                    </a>
+                </div>
+
+                <div class="contact-row">
+                    <small>Facebook</small>
+                    <a
+                        href="https://www.facebook.com/theravenshoehotel"
+                        target="_blank"
+                    >
+                        Visit Facebook Page
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="map">
+
+                <iframe
+                    src="https://www.google.com/maps?q=Ravenshoe%20Hotel%2C%2034%20Grigg%20St%2C%20Ravenshoe%20QLD%204872&output=embed"
+                    loading="lazy"
+                    allowfullscreen>
+                </iframe>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <div class="footer-bottom">
+
+        This sample website was developed by
+        <a href="https://technizen.in/">Technizen Solutions</a>.
+
+        <br><br>
+
+        Want a website like this for your business?
+        Contact Technizen Solutions.
+
+        <br><br>
+
+        © 2026 Technizen Solutions · Sample Website Concept
+
+    </div>
+
+</footer>
+
+<!-- TECHNIZEN WHATSAPP -->
+<a
+    class="whatsapp"
+    href="https://wa.me/61342361236?text=Hi%20Technizen%20Solutions%2C%20I%20am%20interested%20in%20getting%20a%20business%20website."
+    target="_blank"
+    aria-label="Contact Technizen Solutions on WhatsApp"
+>
+    ☎
+</a>
+
+<script>
+function closePopup(){
+    document.getElementById("popup").style.display="none";
+}
+</script>
+
+</body>
+</html>
